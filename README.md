@@ -2,6 +2,9 @@
 
 Multi-client video recording system using NDI for transport, with OBS Studio integration and a web dashboard.
 
+> [!IMPORTANT]  
+> vibe coded. i forgot how to program, but i somehow know how to explain stuff
+
 ```
 ┌─────────────────────┐         NDI          ┌─────────────────────────────────┐
 │   SBC Client (×N)   │ ───────────────────▶ │         Server (CachyOS)        │
