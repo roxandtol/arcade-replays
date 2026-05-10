@@ -1,0 +1,17 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  ndi_group: "recorder"
+
+defaults:
+  clip_duration_seconds: 300       # 5 minutes
+  segment_duration_seconds: 30
+  recording_codec: "libx265"       # H.265 / HEVC
+  recording_preset: "fast"
+  save_path: "./clips"
+  buffer_dir: "/tmp/recorder"
+
+obs:
+  executable: "/usr/bin/obs"
+  base_websocket_port: 4455
+  profiles_dir: "./obs_profiles"

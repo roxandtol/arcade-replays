@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NDI Recorder — Multi-client video recording management dashboard">
+    <title>NDI Recorder — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ─── Header ─────────────────────────────── -->
+    <header id="main-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <line x1="12" y1="2" x2="12" y2="6"/>
+                        <line x1="12" y1="18" x2="12" y2="22"/>
+                        <line x1="2" y1="12" x2="6" y2="12"/>
+                        <line x1="18" y1="12" x2="22" y2="12"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>NDI Recorder</h1>
+                    <span class="subtitle">Multi-Client Recording System</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div id="server-status" class="server-status">
+                <span class="status-dot pulse"></span>
+                <span class="status-text">Connecting…</span>
+            </div>
+            <button id="btn-refresh" class="btn btn-ghost" title="Refresh">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <polyline points="1 20 1 14 7 14"/>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ─── System Stats Bar ───────────────────── -->
+    <section id="system-bar" class="system-bar">
+        <div class="stat-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            <span>CPU</span>
+            <strong id="stat-cpu">—</strong>
+        </div>
+        <div class="stat-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19v-8a6 6 0 0 1 12 0v8"/><rect x="4" y="19" width="16" height="2" rx="1"/></svg>
+            <span>RAM</span>
+            <strong id="stat-ram">—</strong>
+        </div>
+        <div class="stat-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Disk</span>
+            <strong id="stat-disk">—</strong>
+        </div>
+        <div class="stat-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Clients</span>
+            <strong id="stat-clients">0</strong>
+        </div>
+        <div class="stat-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span>Recording</span>
+            <strong id="stat-recording">0</strong>
+        </div>
+        <div class="stat-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>OBS</span>
+            <strong id="stat-obs">0</strong>
+        </div>
+    </section>
+
+    <!-- ─── Main Content ──────────────────────── -->
+    <main id="main-content">
+        <!-- Client Grid -->
+        <section id="clients-section">
+            <div class="section-header">
+                <h2>Connected Modules</h2>
+                <span class="badge" id="client-count">0</span>
+            </div>
+            <div id="client-grid" class="client-grid">
+                <!-- Client cards rendered by JS -->
+                <div id="empty-state" class="empty-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                    <p>No clients connected</p>
+                    <span>Start a client on an SBC to begin recording</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ─── Client Detail Modal ────────────────── -->
+    <div id="detail-modal" class="modal-overlay" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Client Details</h2>
+                <button id="modal-close" class="btn btn-ghost btn-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" data-tab="status">Status</button>
+                    <button class="tab" data-tab="config">Config</button>
+                    <button class="tab" data-tab="clips">Clips</button>
+                    <button class="tab" data-tab="obs">OBS</button>
+                </div>
+
+                <!-- Status Tab -->
+                <div class="tab-content active" id="tab-status">
+                    <div class="detail-grid" id="detail-status-grid"></div>
+                    <div class="streams-list" id="detail-streams"></div>
+                </div>
+
+                <div class="tab-content" id="tab-config">
+                    <form id="config-form" class="config-form">
+                        <h4 class="form-section-title">General</h4>
+                        <div class="form-group">
+                            <label for="cfg-display-name">Display Name</label>
+                            <input type="text" id="cfg-display-name" name="display_name" placeholder="Human-readable name">
+                        </div>
+
+                        <h4 class="form-section-title">Recording</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cfg-clip-duration">Clip Duration (seconds)</label>
+                                <input type="number" id="cfg-clip-duration" name="clip_duration_seconds" min="10" max="3600" placeholder="300">
+                                <span class="form-hint">How many seconds to save when button is pressed (default: 300 = 5 min)</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="cfg-codec">Recording Codec</label>
+                                <select id="cfg-codec" name="recording_codec">
+                                    <option value="libx265">H.265 (HEVC)</option>
+                                    <option value="libx264">H.264 (AVC)</option>
+                                    <option value="libsvtav1">AV1 (SVT-AV1)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cfg-preset">Encoding Preset</label>
+                                <select id="cfg-preset" name="recording_preset">
+                                    <option value="ultrafast">Ultra Fast (lowest CPU)</option>
+                                    <option value="fast">Fast</option>
+                                    <option value="medium">Medium (balanced)</option>
+                                    <option value="slow">Slow (higher quality)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="cfg-save-path">Save Path</label>
+                                <input type="text" id="cfg-save-path" name="save_path" placeholder="./clips">
+                                <span class="form-hint">Directory on the server where clips are saved</span>
+                            </div>
+                        </div>
+
+                        <h4 class="form-section-title">Stream Selection</h4>
+                        <div class="form-group">
+                            <label for="cfg-enabled-streams">Enabled Streams</label>
+                            <input type="text" id="cfg-enabled-streams" name="enabled_streams" placeholder="Leave empty to record all streams">
+                            <span class="form-hint">Comma-separated list of stream names to record. Empty = record all.</span>
+                        </div>
+
+                        <h4 class="form-section-title">OBS Studio</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cfg-obs-profile">OBS Profile Name</label>
+                                <input type="text" id="cfg-obs-profile" name="obs_profile_name" placeholder="Auto-generated">
+                            </div>
+                            <div class="form-group">
+                                <label for="cfg-obs-collection">OBS Scene Collection</label>
+                                <input type="text" id="cfg-obs-collection" name="obs_scene_collection" placeholder="Auto-generated">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 8px">Save Configuration</button>
+                    </form>
+                </div>
+
+                <!-- Clips Tab -->
+                <div class="tab-content" id="tab-clips">
+                    <div id="clips-list" class="clips-list">
+                        <p class="text-muted">Loading clips…</p>
+                    </div>
+                </div>
+
+                <!-- OBS Tab -->
+                <div class="tab-content" id="tab-obs">
+                    <div class="obs-controls">
+                        <div id="obs-status-detail" class="obs-status-detail">
+                            <span class="status-dot"></span>
+                            <span>Not Running</span>
+                        </div>
+                        <div class="btn-group">
+                            <button id="btn-obs-start" class="btn btn-primary">Start OBS</button>
+                            <button id="btn-obs-stop" class="btn btn-danger">Stop OBS</button>
+                        </div>
+                        <p class="text-muted obs-note">
+                            Each client gets its own OBS Studio instance with NDI sources
+                            pre-configured. Use OBS to add overlays, adjust camera positions,
+                            and customize the output.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Toast Container ────────────────────── -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
